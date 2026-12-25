@@ -1,6 +1,6 @@
 # Packet Works
 
-**[Play it in your browser](https://packet-works.vercel.app)** - free, nothing to install.
+**[PLAY IT IN YOUR BROWSER](https://packet-works.vercel.app)**
 
 Packet Works is inspired by Cisco Packet Tracer's configure-and-test concept, turning it into a retro first-person 3D puzzle game where beginners cable, configure, test and troubleshoot office networks floor by floor, with a mentor who guides them along the way.
 
