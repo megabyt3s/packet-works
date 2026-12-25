@@ -14,11 +14,11 @@ config/name="Packet Works"
 config/description="A retro 3D networking puzzle game: repair the tower's network by hand, then ride your own packet to test it."
 config/version="1.0.0"
 run/main_scene="res://scenes/title.tscn"
-run/main_scene.web="res://scenes/start.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0.055, 0.102, 0.11, 1)
 boot_splash/show_image=false
 config/icon="res://assets/icon.png"
+run/main_scene.web="res://scenes/start.tscn"
 
 [autoload]
 
@@ -41,6 +41,6 @@ window/stretch/aspect="expand"
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
-environment/defaults/default_clear_color=Color(0.055, 0.102, 0.11, 1)
 limits/opengl/max_renderable_lights=8
 limits/opengl/max_lights_per_object=6
+environment/defaults/default_clear_color=Color(0.055, 0.102, 0.11, 1)

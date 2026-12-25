@@ -1,9 +1,20 @@
 # Packet Works
 
-A first-person networking puzzle game for beginners. Godot 4.7, GDScript.
+**[Play it in your browser](https://packet-works.vercel.app)** - free, nothing to install.
 
-**Play:** in the browser, or on Windows with `PacketWorks.exe`. The exe is too big for the repository: export it yourself (see Export) or get it from Releases, if there is one.
-**Edit:** in Godot 4.7, choose Import, pick `project.godot`, then press F5.
+Packet Works is inspired by Cisco Packet Tracer's configure-and-test concept, turning it into a retro first-person 3D puzzle game where beginners cable, configure, test and troubleshoot office networks floor by floor, with a mentor who guides them along the way.
+
+- **No networking knowledge needed.** A training floor explains cables, switches, routers and addresses step by step.
+- **Five story floors, then endless ones.** Every floor has a client with a problem to solve.
+- **Dot helps when you are stuck.** She gives hints, asks short questions, teaches a step or does it while you watch.
+
+## Good to know
+
+- Made for a computer with a mouse.
+- The first start can take up to half a minute while the browser prepares the graphics.
+- Your progress is saved in the browser you play in.
+
+Packet Works is an independent project and is not affiliated with or endorsed by Cisco.
 
 ## Controls
 
@@ -19,6 +30,10 @@ A first-person networking puzzle game for beginners. Godot 4.7, GDScript.
 
 All keys can be changed in Settings. "Mouse in the room" there switches between point and click and a mouse that turns the head. "Size of icons and boxes" makes everything on a floor bigger.
 
+## Open the project
+
+Made with Godot 4.7 and GDScript. Download the repository, choose Import in Godot, pick `project.godot`, then press F5.
+
 ## Where things are
 
 | Folder | Contents |
@@ -31,7 +46,7 @@ All keys can be changed in Settings. "Mouse in the room" there switches between 
 | `scripts/ui/` | HUD, tablet, menus, cards |
 | `scripts/autoload/` | Look (colors, theme), sound, save and settings |
 
-The save file is `%APPDATA%\Godot\app_userdata\Packet Works\save.json`.
+On Windows the save file is `%APPDATA%\Godot\app_userdata\Packet Works\save.json`.
 
 ## Tests
 
@@ -49,7 +64,7 @@ Run in Git Bash. Set `GODOT` to the path of your Godot console program if it is 
 
 **Browser:** Project > Export > Web writes the folder `web/`. Put that whole folder online (for example on vercel.com/drop). It cannot be opened by double-clicking `index.html`; browsers only run it from a web server. `web_page/shell.html` is the loading page around the game. In a browser the game starts with `scenes/start.tscn`, which prepares the graphics in small portions, because browsers give up when it takes too long at once. The light limits in the project settings are there for the same reason.
 
-**Windows:** Project > Export > Windows. Both presets use the templates in `D:\packet\export_template`.
+**Windows:** Project > Export > Windows. The exe is over GitHub's limit of 100 MB per file, so it is not in the repository. Both presets use the templates in `D:\packet\export_template`.
 If you move them, install the 4.7.2 templates through Editor > Manage Export Templates and clear the custom template field.
 
 Credits and licenses are in `CREDITS.md`.
