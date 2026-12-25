@@ -1,0 +1,10 @@
+# Same line endings on every computer (the test scripts need them)
+* text=auto eol=lf
+
+# Never touch these
+web/** -text
+*.png binary
+*.ogg binary
+*.wav binary
+*.ttf binary
+*.glb binary

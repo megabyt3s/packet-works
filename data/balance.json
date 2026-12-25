@@ -1,0 +1,30 @@
+{
+  "_note": "Every number used for balancing lives here. Prices and pay are in credits, times in seconds.",
+  "start_money": 500,
+  "prices": { "switch": 120, "router": 180, "ap": 150, "cable": 10 },
+  "endless_cable_per_metre": 2,
+  "floors": {
+	"0": { "budget": 300, "pay": 250, "star": 0 },
+	"1": { "budget": 500, "pay": 300, "star": 50 },
+	"2": { "budget": 400, "pay": 380, "star": 60 },
+	"3": { "budget": 450, "pay": 460, "star": 70 },
+	"4": { "budget": 500, "pay": 520, "star": 80 },
+	"5": { "budget": 500, "pay": 700, "star": 100 }
+  },
+  "wrong_connections_allowed": [3, 1, 0],
+  "help_after_seconds": [45, 90, 0],
+  "replay_pay_factor": 0.5,
+  "endless": {
+	"budget": 650, "pay_base": 320, "pay_per_floor": 25, "star": 60,
+	"patience_first": 420, "patience_min": 200, "patience_step": 15, "complaints_max": 3,
+	"score_per_floor": 100, "score_per_star": 40
+  },
+  "upgrades": {
+	"tester":  { "price": 350 },
+	"boots":   { "price": 250 },
+	"deal":    { "price": 400, "discount": 0.15 },
+	"labels":  { "price": 300 },
+	"mentor":  { "price": 450 },
+	"charm":   { "price": 500, "patience": 1.25 }
+  }
+}

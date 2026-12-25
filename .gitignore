@@ -1,0 +1,10 @@
+# Made by Godot again on its own
+.godot/
+
+# The Windows game is over GitHub's limit of 100 MB per file. It belongs under Releases.
+build/
+
+# Local tools
+.claude/
+.vercel/
+__pycache__/

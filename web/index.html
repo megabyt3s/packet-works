@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- The page around the browser version. Godot fills in the $GODOT_ words when it exports. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Packet Works</title>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<meta name="description" content="A retro 3D networking puzzle game for beginners. Cable, configure, test and troubleshoot office networks floor by floor."><meta property="og:title" content="Packet Works"><meta property="og:description" content="Learn how networks work by fixing them. A retro first-person puzzle game for beginners."><meta name="theme-color" content="#0e1a1c">
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0e1a1c; touch-action: none; }
+#canvas { display: block; outline: none; }
+#load {
+	position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center;
+	gap: 16px; padding: 24px; box-sizing: border-box; text-align: center;
+	background: #0e1a1c; color: #c9d8d6; font: 16px/1.5 Consolas, "Courier New", monospace;
+}
+#load h1 { margin: 0; font-size: 40px; letter-spacing: 8px; color: #f2f5ec; }
+#load h1 span { color: #4fd6e8; }
+#bar { width: min(320px, 80vw); height: 14px; padding: 3px; box-sizing: border-box; border: 2px solid #ffb547; }
+#fill { width: 0; height: 100%; background: #4fd6e8; }
+#say { min-height: 48px; max-width: 480px; }
+#tip { color: #8fa9a8; max-width: 480px; }
+#load.bad #bar { display: none; }
+#load.bad #say { color: #ffb547; }
+</style>
+</head>
+<body>
+<canvas id="canvas">Your browser cannot show this game.</canvas>
+<div id="load" role="status">
+	<h1>PACKET <span>WORKS</span></h1>
+	<div id="bar"><div id="fill"></div></div>
+	<div id="say">Loading the game...</div>
+	<div id="tip">Made for a computer with a mouse. Your progress is saved in this browser.</div>
+	<noscript>This game needs JavaScript. Please switch it on and load the page again.</noscript>
+</div>
+<script src="index.js"></script>
+<script>
+const CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16679232,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const load = document.getElementById("load");
+const say = document.getElementById("say");
+
+function problem(text) {
+	load.hidden = false;
+	load.style.display = "";
+	load.classList.add("bad");
+	say.textContent = text;
+}
+
+// Second half of the loading: the graphics card gets everything ready.
+function prepare(part) {
+	document.getElementById("fill").style.width = 100 * part + "%";
+	say.textContent = "Getting the graphics ready. The first time this can take up to half a minute, and the picture may stand still.";
+}
+window.gameStep = prepare;
+
+// The game calls this as soon as it has drawn its first pictures.
+window.gameReady = () => { load.style.display = "none"; };
+
+// A browser may switch the graphics off when they take too long. What is ready by then is kept,
+// so a fresh start usually works. Progress is saved, so nothing is lost.
+document.getElementById("canvas").addEventListener("webglcontextlost", () => {
+	const last = Number(sessionStorage.getItem("restarted") || 0);
+	if (Date.now() - last > 120000) {
+		sessionStorage.setItem("restarted", Date.now());
+		location.reload();
+	} else {
+		problem("Your browser switched the graphics off. Close other heavy tabs, then load the page again. Your progress is saved.");
+	}
+});
+
+const missing = Engine.getMissingFeatures({ threads: false });
+if (missing.length) {
+	problem("This browser cannot run the game. Please try a current Chrome, Edge or Firefox on a computer.");
+	console.error("Missing: " + missing.join(", "));
+} else {
+	new Engine(CONFIG).startGame({
+		onProgress: (now, all) => {
+			if (all > 0) document.getElementById("fill").style.width = Math.min(100, 100 * now / all) + "%";
+			if (all > 0 && now >= all) prepare(0);
+		},
+	}).catch((e) => {
+		console.error(e);
+		problem("The game could not start. Check your connection and load the page again.");
+	});
+}
+</script>
+</body>
+</html>
+
